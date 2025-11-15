@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorbeautybar | Güzellik Salonu Ankara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="header">
+    <img src="gallery/Dorlogo.jpg" class="logo" alt="Dorbeautybar Logo">
+    <h1>Dorbeautybar</h1>
+    <p>Güzellik Salonu • Manikür • Pedikür • Protez Tırnak</p>
+
+    <div class="buttons">
+        <a class="btn" href="tel:+905368673670">📞 Şimdi Ara</a>
+        <a class="btn" href="https://wa.me/905368673670" target="_blank">💬 WhatsApp Randevu</a>
+        <a class="btn" href="https://instagram.com/Dorbeautybar" target="_blank">📸 Instagram</a>
+    </div>
+</header>
+
+<section class="about">
+<h2>Hakkında</h2>
+<p>
+Protez Tırnak Esat<br>
+Protez tırnak | Pedikür | Kirpik lifting | Steril edilmiş ürünler<br>
+Patili dostlarınızla da hoş geldiniz.
+</p>
+</section>
+
+<section class="gallery">
+<h2>Galeri</h2>
+<div class="grid">
+    <!-- Gallery auto-loaded -->
+</div>
+</section>
+
+<section class="contact">
+<h2>İletişim</h2>
+<p>100. Yıl Mah. Hülya Sokak 1/D Çankaya / Ankara</p>
+
+<h3>Konum</h3>
+<iframe 
+style="width:100%;height:300px;border:0;"
+loading="lazy"
+allowfullscreen
+src="https://www.google.com/maps?q=100.+Y%C4%B1l+Mah.+H%C3%BClya+Sokak+1%2FD+%C3%87ankaya+Ankara&output=embed">
+</iframe>
+</section>
+
+<script>
+fetch("gallery/")
+  .then(r => r.text())
+  .then(t => {
+    const grid = document.querySelector(".grid");
+    const matches = [...t.matchAll(/href="([^"]+\.(jpg|png|jpeg))"/g)];
+    matches.forEach(m => {
+      const img = document.createElement("img");
+      img.src = "gallery/" + m[1];
+      grid.appendChild(img);
+    });
+  });
+</script>
+
+</body>
+</html>
